@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PERIGO - Login</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --yellow: #ffd400;
+      --black: #0f0f0f;
+      --danger-red: #c10016;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--black);
+      background-color: var(--yellow);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><defs><pattern id='p' width='120' height='120' patternUnits='userSpaceOnUse'><g opacity='0.12'><text x='10' y='35' font-size='28'>☠️</text><text x='70' y='95' font-size='28'>☠️</text><g transform='translate(60,10)'><polygon points='0,0 20,35 -20,35' fill='black'/><polygon points='0,6 14,31 -14,31' fill='%23ffd400'/><text x='-8' y='26' font-size='18' font-family='monospace'>!</text></g><g transform='translate(20,70)'><polygon points='0,0 20,35 -20,35' fill='black'/><polygon points='0,6 14,31 -14,31' fill='%23ffd400'/><text x='-8' y='26' font-size='18' font-family='monospace'>!</text></g></g></pattern></defs><rect width='100%' height='100%' fill='url(%23p)'/></svg>");
+      background-size: 120px 120px;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 3px solid var(--black);
+      box-shadow: 8px 8px 0 var(--black);
+      padding: 28px;
+      backdrop-filter: blur(2px);
+    }
+
+    .title {
+      margin: 0 0 8px 0;
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-align: center;
+      text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+      color: var(--yellow);
+    }
+
+    .subtitle {
+      text-align: center;
+      margin: 0 0 16px 0;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    label {
+      font-weight: 700;
+    }
+
+    input[type="text"], input[type="password"] {
+      height: 44px;
+      padding: 0 12px;
+      border: 2px solid var(--black);
+      outline: none;
+      font-size: 16px;
+    }
+
+    button[type="submit"] {
+      height: 48px;
+      border: 3px solid var(--black);
+      background: var(--danger-red);
+      color: white;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 4px 4px 0 var(--black);
+      transition: transform 0.05s ease;
+    }
+
+    button[type="submit"]:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--black);
+    }
+
+    .divider {
+      height: 8px;
+      background: repeating-linear-gradient(45deg, var(--black) 0 12px, var(--yellow) 12px 24px);
+      border: 2px solid var(--black);
+      margin: 12px 0;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container" role="main" aria-labelledby="titulo">
+    <h1 id="titulo" class="title">PERIGO</h1>
+    <p class="subtitle">Acesso restrito — prossiga por sua conta e risco ☠️</p>
+    <div class="divider" aria-hidden="true"></div>
+    <form id="login-form">
+      <div>
+        <label for="user">Usuário</label>
+        <input id="user" name="user" type="text" autocomplete="username" required />
+      </div>
+      <div>
+        <label for="pass">Senha</label>
+        <input id="pass" name="pass" type="password" autocomplete="current-password" required />
+      </div>
+      <button type="submit">ENTRAR</button>
+    </form>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="badges" aria-hidden="true" title="Decorações perigosas">
+      <span>☠️</span><span>⚠️</span><span>☣️</span><span>☢️</span>
+    </div>
+  </main>
+
+  <script>
+    (function() {
+      const form = document.getElementById('login-form');
+      form.addEventListener('submit', function(ev) {
+        ev.preventDefault();
+        // Redireciona imediatamente para a página de anúncios
+        window.location.href = 'anuncios.html';
+      });
+    })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("pwabuilder.js");
+    }
+  </script>
+</body>
+</html>
+
+
+

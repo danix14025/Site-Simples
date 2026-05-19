@@ -1,0 +1,16 @@
+{
+  "name": "PERIGO Demo",
+  "short_name": "PERIGO",
+  "start_url": "index.html",
+  "scope": ".",
+  "display": "fullscreen",
+  "background_color": "#ffd400",
+  "theme_color": "#ffd400",
+  "icons": [
+    { "src": "icons/icon-192.png.jpg", "type": "image/png", "sizes": "192x192" },
+    { "src": "icons/icon-512.png.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "lang": "pt"
+}
+
+
